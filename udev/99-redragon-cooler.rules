@@ -1,0 +1,22 @@
+# Redragon LCD Cooler — udev rule
+# Allows non-root users to access the HID device.
+#
+# What this does:
+#   MODE="0666"    — Sets read/write permissions for all users on this specific device
+#   TAG+="uaccess" — Allows the user with the active login session to control it natively
+#
+# Install:
+#   sudo cp 99-redragon-cooler.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+#
+# Verify:
+#   ls -l /dev/hidraw*
+#
+# After installing, unplug and replug the device (or trigger udev as above).
+
+# HID interface (hidraw) — required for the Python hid module to open the device
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="5131", ATTRS{idProduct}=="2007", MODE="0666", TAG+="uaccess"
+
+# USB device node — ensures the USB node itself is also accessible
+SUBSYSTEM=="usb", ATTRS{idVendor}=="5131", ATTRS{idProduct}=="2007", MODE="0666", TAG+="uaccess"

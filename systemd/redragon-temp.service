@@ -1,0 +1,15 @@
+[Unit]
+Description=Redragon LCD Temperature Display
+Documentation=https://github.com/rileystrauss/redragon-linux-hid-temp
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/redragon-temp
+Restart=on-failure
+RestartSec=5
+# Stop cleanly on service stop
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=default.target
