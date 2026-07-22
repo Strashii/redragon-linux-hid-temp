@@ -7,6 +7,12 @@ A minimal Linux-first tool to make compatible Redragon LCD coolers actually work
 
 It reads the CPU temperature from the sysfs hardware monitoring interface (`hwmon`) and sends it directly to the LCD screen over USB HID. No Wine, no bloatware, no setup utility running in the background. Just Linux talking to the hardware.
 
+## Why Linux Support Was Needed
+
+The official configuration software targets Windows and does not provide a native Linux interface for this hardware. 
+
+Rather than running proprietary software through Wine or dealing with heavy VM setups, this project communicates directly with the USB HID interface exposed by the cooler. The result is a lightweight Linux-native solution with no background Windows utilities required.
+
 ---
 
 ## Features
@@ -379,7 +385,7 @@ The HID protocol for the device (`5131:2007`) was discovered through USB traffic
 | 1 | `0xAA` | Temperature display command |
 | 2 | `0x00`–`0x7F` | Temperature in °C |
 
-The device must receive periodic updates (every ~2 seconds) to keep the display active. If communication stops, the display may show stale data or enter a default mode.
+The official software periodically refreshes the display. This tool sends updates every 2 seconds to keep the display synchronized and active. If communication stops, the display will retain the last sent value.
 
 ### Why This Matters
 
